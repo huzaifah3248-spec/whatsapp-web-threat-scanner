@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "WhatsApp Web Threat Intelligence Scanner Extension",
+  "description": "Real-time WhatsApp Web threat scanner with URL intelligence, file hashing, cloud sandbox-assisted scanning, and a quarantine download folder workflow.",
+  "version": "0.3.0",
+  "permissions": [
+    "storage",
+    "alarms",
+    "downloads",
+    "notifications",
+    "tabs"
+  ],
+  "host_permissions": [
+    "https://web.whatsapp.com/*",
+    "https://mmg.whatsapp.net/*",
+    "https://www.virustotal.com/*",
+    "https://api.metadefender.com/*",
+    "https://urlscan.io/*",
+    "https://safebrowsing.googleapis.com/*",
+    "https://generativelanguage.googleapis.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://web.whatsapp.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "WhatsApp Threat Scanner",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "options_page": "options.html",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  }
+}

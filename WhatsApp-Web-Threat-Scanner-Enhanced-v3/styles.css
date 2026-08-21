@@ -1,0 +1,212 @@
+.wts-risk-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.4;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.wts-risk-safe {
+  background: #d1fadf;
+  color: #065f46;
+  border-color: #6ce9a6;
+}
+
+.wts-risk-suspicious {
+  background: #fff4cc;
+  color: #8a4b00;
+  border-color: #ffd666;
+}
+
+.wts-risk-dangerous {
+  background: #ffe2e0;
+  color: #9f1239;
+  border-color: #ffb3ad;
+}
+
+.wts-risk-unknown {
+  background: #eceff3;
+  color: #334155;
+  border-color: #cbd5e1;
+}
+
+.wts-sandbox-link {
+  margin-left: 6px;
+  font-size: 10px;
+  color: #0f766e;
+  text-decoration: underline;
+}
+
+.wts-scan-attachment-btn {
+  margin-top: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid #b0bec5;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.wts-scan-attachment-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.wts-report-panel {
+  display: grid;
+  gap: 4px;
+  max-width: 360px;
+  margin: 6px 0 4px 8px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #d9e1ef;
+  background: #f8fafc;
+  color: #172033;
+  font-size: 11px;
+  line-height: 1.35;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+}
+
+.wts-report-panel strong {
+  font-size: 12px;
+}
+
+.wts-report-panel a {
+  color: #0f766e;
+  font-weight: 700;
+}
+
+.wts-popup-body,
+.wts-options-body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: #f6f8fb;
+  color: #0f172a;
+}
+
+.wts-popup,
+.wts-options {
+  width: 320px;
+  padding: 14px;
+}
+
+.wts-options {
+  width: 560px;
+  max-width: 100%;
+}
+
+.wts-popup h1,
+.wts-options h1 {
+  margin: 0 0 10px;
+  font-size: 16px;
+}
+
+.wts-status {
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.wts-counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.wts-toggles,
+.wts-options {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wts-options label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.wts-options input[type="password"],
+.wts-options select {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 13px;
+}
+
+.wts-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+
+.wts-actions button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-weight: 600;
+  background: #0f766e;
+  color: #f8fafc;
+}
+
+.wts-concepts-panel {
+  margin-top: 12px;
+  padding: 10px;
+  border: 1px solid #d7e3ef;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eefaf7, #f8fbff);
+  display: grid;
+  gap: 7px;
+}
+
+.wts-concepts-panel h2 {
+  margin: 0;
+  color: #0f766e;
+  font-size: 13px;
+}
+
+.wts-concepts-panel div {
+  display: grid;
+  gap: 2px;
+  font-size: 11px;
+}
+
+.wts-concepts-panel span {
+  color: #475569;
+}
+
+.wts-popup-message,
+#settingsMessage {
+  min-height: 18px;
+  font-size: 12px;
+}
+
+.wts-key-tools {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wts-key-tools label {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.wts-key-tools input {
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  padding: 7px 8px;
+  font-size: 12px;
+}

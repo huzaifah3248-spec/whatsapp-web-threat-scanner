@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Threat Scanner Settings</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="wts-options-body">
+    <main class="wts-options">
+      <h1>WhatsApp Threat Scanner Settings</h1>
+
+      <label>
+        VirusTotal API Key
+        <input id="virustotalApiKey" type="password" autocomplete="off" />
+      </label>
+
+      <label>
+        urlscan.io API Key
+        <input id="urlscanApiKey" type="password" autocomplete="off" />
+      </label>
+
+      <label>
+        MetaDefender API Key
+        <input id="metadefenderApiKey" type="password" autocomplete="off" />
+      </label>
+
+      <label>
+        Cloud Fallback API Key
+        <input id="geminiApiKey" type="password" autocomplete="off" />
+      </label>
+
+      <label>
+        Google Safe Browsing API Key
+        <input id="googleSafeBrowsingApiKey" type="password" autocomplete="off" />
+      </label>
+
+      <label><input type="checkbox" id="autoScanLinks" /> Auto scan links</label>
+      <label><input type="checkbox" id="autoScanFiles" /> Auto hash files</label>
+      <label><input type="checkbox" id="autoUploadUnknownFiles" /> Auto upload unknown files</label>
+      <label><input type="checkbox" id="aiImageScan" /> Cloud fallback analysis for unknown images</label>
+      <label><input type="checkbox" id="safeBrowsingLookup" /> Google Safe Browsing URL lookup</label>
+      <label><input type="checkbox" id="sandboxLinks" /> Sandbox suspicious links</label>
+      <label><input type="checkbox" id="markSafeMessages" /> Mark safe messages</label>
+      <label><input type="checkbox" id="sandboxDownloads" /> Put WhatsApp downloads in sandbox/quarantine folder</label>
+      <label><input type="checkbox" id="clearCacheOnWhatsAppClose" /> Clear scan cache when WhatsApp Web closes</label>
+      <label>
+        Sandbox folder name
+        <input id="sandboxFolderName" type="text" autocomplete="off" placeholder="WhatsAppThreatScanner-Sandbox" />
+      </label>
+      <label><input type="checkbox" id="warnAfterWhatsAppDownload" /> Warn after WhatsApp download completes</label>
+
+      <label>
+        Cache retention
+        <select id="cacheRetentionHours">
+          <option value="24">24h</option>
+          <option value="168">7 days</option>
+          <option value="720">30 days</option>
+        </select>
+      </label>
+
+      <div class="wts-actions">
+        <button id="saveBtn" type="button">Save Settings</button>
+        <button id="testVtBtn" type="button">Test VT Key</button>
+        <button id="openVtKeyPageBtn" type="button">Open VT Key Page</button>
+        <button id="openUrlscanKeyPageBtn" type="button">Open urlscan Key Page</button>
+        <button id="testMetaDefenderBtn" type="button">Test MetaDefender Key</button>
+        <button id="openMetaDefenderKeyPageBtn" type="button">Open MetaDefender</button>
+        <button id="clearCacheBtn" type="button">Clear Scan Cache</button>
+      </div>
+
+      <p id="settingsMessage"></p>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

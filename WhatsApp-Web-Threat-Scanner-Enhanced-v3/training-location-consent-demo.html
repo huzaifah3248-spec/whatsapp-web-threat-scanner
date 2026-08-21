@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Location Permission Training Demo</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172033;
+        --muted: #5f6f89;
+        --line: #d9e1ef;
+        --safe: #0f766e;
+        --warn: #b45309;
+        --danger: #b42318;
+        --panel: #ffffff;
+        --bg: #eef4f8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background:
+          linear-gradient(135deg, rgba(15, 118, 110, 0.18), transparent 38%),
+          linear-gradient(315deg, rgba(180, 83, 9, 0.14), transparent 42%),
+          var(--bg);
+        color: var(--ink);
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      main {
+        width: min(680px, 100%);
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 18px 50px rgba(23, 32, 51, 0.12);
+      }
+
+      h1 {
+        margin: 0 0 10px;
+        font-size: 24px;
+        letter-spacing: 0;
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      .notice {
+        border-left: 4px solid var(--warn);
+        padding: 12px 14px;
+        background: #fff8eb;
+        color: #5f3b02;
+        margin: 18px 0;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 12px 16px;
+        background: var(--safe);
+        color: white;
+        cursor: pointer;
+        font-weight: 700;
+        font-size: 15px;
+      }
+
+      button:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+
+      pre {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+        background: #f6f8fb;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        min-height: 100px;
+        color: var(--ink);
+      }
+
+      .danger {
+        color: var(--danger);
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Location Permission Training Demo</h1>
+      <p>
+        This page is for security-awareness training. It does not collect, send,
+        store, or upload your location. It only demonstrates that browsers can
+        ask for location permission when a page requests it.
+      </p>
+
+      <div class="notice">
+        A real malicious tracking page may hide its intent. This demo is
+        intentionally transparent and requires explicit browser permission.
+      </div>
+
+      <button id="requestLocation" type="button">Request My Location</button>
+
+      <h2>Result</h2>
+      <pre id="result">No location requested yet.</pre>
+
+      <p class="danger">
+        Training point: do not approve location prompts from unknown links.
+      </p>
+    </main>
+
+    <script>
+      const button = document.getElementById("requestLocation");
+      const result = document.getElementById("result");
+
+      button.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          result.textContent = "Geolocation is not supported in this browser.";
+          return;
+        }
+
+        button.disabled = true;
+        result.textContent = "Waiting for browser permission...";
+
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            const payload = {
+              latitude: position.coords.latitude,
+              longitude: position.coords.longitude,
+              accuracyMeters: position.coords.accuracy,
+              timestamp: new Date(position.timestamp).toISOString(),
+              storedOrUploaded: false
+            };
+            result.textContent = JSON.stringify(payload, null, 2);
+            button.disabled = false;
+          },
+          (error) => {
+            result.textContent = `Location permission denied or unavailable: ${error.message}`;
+            button.disabled = false;
+          },
+          {
+            enableHighAccuracy: false,
+            timeout: 12000,
+            maximumAge: 0
+          }
+        );
+      });
+    </script>
+  </body>
+</html>

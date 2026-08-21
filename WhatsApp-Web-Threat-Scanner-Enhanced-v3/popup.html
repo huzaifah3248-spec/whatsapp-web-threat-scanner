@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>WhatsApp Threat Scanner</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="wts-popup-body">
+    <main class="wts-popup">
+      <h1>WhatsApp Threat Scanner</h1>
+      <p id="scannerStatus" class="wts-status">Status: Loading...</p>
+
+      <section class="wts-counts">
+        <div>Safe: <strong id="countSafe">0</strong></div>
+        <div>Suspicious: <strong id="countSuspicious">0</strong></div>
+        <div>Dangerous: <strong id="countDangerous">0</strong></div>
+        <div>Unknown: <strong id="countUnknown">0</strong></div>
+      </section>
+
+      <section class="wts-toggles">
+        <label><input type="checkbox" id="autoScanLinks" /> Auto scan links</label>
+        <label><input type="checkbox" id="autoScanFiles" /> Auto scan files</label>
+        <label><input type="checkbox" id="autoUploadUnknownFiles" /> Aggressive file upload</label>
+        <label><input type="checkbox" id="sandboxDownloads" /> Download to sandbox folder</label>
+      </section>
+
+      <section class="wts-actions">
+        <button id="pauseBtn" type="button">Pause Scanner</button>
+        <button id="clearCacheBtn" type="button">Clear Cache</button>
+        <button id="openSettingsBtn" type="button">Open Settings</button>
+      </section>
+
+      <section class="wts-concepts-panel" aria-label="Information Security Concepts">
+        <h2>InfoSec Evidence</h2>
+        <div><strong>Cryptography</strong><span>MD5, SHA-1, SHA-256 file fingerprints</span></div>
+        <div><strong>CIA Triad</strong><span>No permanent bytes, hash integrity, cached availability</span></div>
+        <div><strong>Threat Intel</strong><span>VirusTotal, urlscan.io sandbox, MetaDefender</span></div>
+        <div><strong>Safe Browsing</strong><span>Optional Google threat-match lookup for URLs</span></div>
+        <div><strong>Malware Analysis</strong><span>Static extension rules + cloud hash/upload checks</span></div>
+        <div><strong>Heuristic Model</strong><span>Dataset rules v3 for URL, shortener, document, macro, archive risk</span></div>
+        <div><strong>Quarantine</strong><span>WhatsApp downloads redirected to sandbox folder first</span></div>
+      </section>
+
+      <section class="wts-key-tools">
+        <label for="vtQuickKey">VirusTotal API Key</label>
+        <input id="vtQuickKey" type="password" autocomplete="off" placeholder="Paste key and save" />
+        <div class="wts-actions">
+          <button id="saveVtKeyBtn" type="button">Save Key</button>
+          <button id="testVtKeyBtn" type="button">Test Key</button>
+          <button id="getVtKeyBtn" type="button">Get API Key</button>
+        </div>
+        <label for="urlscanQuickKey">urlscan.io API Key</label>
+        <input id="urlscanQuickKey" type="password" autocomplete="off" placeholder="Needed for sandbox scans" />
+        <div class="wts-actions">
+          <button id="saveUrlscanKeyBtn" type="button">Save Sandbox Key</button>
+          <button id="testUrlscanKeyBtn" type="button">Test Sandbox Key</button>
+          <button id="getUrlscanKeyBtn" type="button">Get Sandbox Key</button>
+        </div>
+        <label for="metadefenderQuickKey">MetaDefender API Key</label>
+        <input id="metadefenderQuickKey" type="password" autocomplete="off" placeholder="Optional stronger file scanning" />
+        <div class="wts-actions">
+          <button id="saveMetaDefenderKeyBtn" type="button">Save File Key</button>
+          <button id="testMetaDefenderKeyBtn" type="button">Test File Key</button>
+          <button id="getMetaDefenderKeyBtn" type="button">Get File Key</button>
+        </div>
+        <label for="geminiQuickKey">Cloud Fallback API Key</label>
+        <input id="geminiQuickKey" type="password" autocomplete="off" placeholder="Optional: fallback content triage" />
+        <div class="wts-actions">
+          <button id="saveGeminiKeyBtn" type="button">Save Fallback Key</button>
+        </div>
+      </section>
+
+      <p id="popupMessage" class="wts-popup-message"></p>
+    </main>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
